@@ -1,0 +1,294 @@
+DO TASK 1 & 2
+
+
+TASK 1.
+172.16.160.0/21
+3rd, 8i = 248
+
+1st valid ip R1's e0/1 interface: 172.16.160.1
+Last VALID ip address on R3's e0/1 interface: 172.16.167.254
+Broadcast Address:	172.16.167.255
+Subnet Mask:	255.255.248.0
+Wildcard Mask:	0.0.7.255
+
+
+NET: 172.16.160.0/21
++1  .1
+-1   167.254
+-1   167.255
+NOT NET:  172.16.168.0
+
+TASK 2. 
+
+R1
+conf t
+int ra e0/0-1
+router ospf 5
+network 1.1.1.1 0.0.0.0 area 2
+
+int lo 0
+
+
+
+
+config t
+Int loopback 0
+ ip add 4.4.4.4 255.255.255.255
+router ospf 1
+router-id 4.4.4.4
+network 4.4.4.4 0.0.0.0 area 0
+network 10.1.1.8 0.0.0.3 area 0
+interface e1/2
+
+interface e1/2
+   ip ospf network point-to-point
+
+   ip ospf priority 255
+
+
+
+Router> enable
+Router# configure terminal
+Router(config)# router ospf 5
+Router(config-router)# network 192.168.1.0 0.0.0.255 area 0
+Router(config-router)# end
+Router# write memory
+
+
+
+Router> enable
+Router# configure terminal
+Router(config)# interface GigabitEthernet0/1
+Router(config-if)# ip ospf 1 area 0
+Router(config-if)# end
+Router# write memory
+
+
+
+
+
+
+
+sh mac address-table
+
+Camera 8 MAC ADDRESS (fa0/8): 001a.0709.c232
+Camera 6 MAC ADDRESS (fa0/6): 001a.070a.24ef
+Ephone 1 MAC ADDRESS (fa0/5) : ccd8.c1fa.dd39
+Ephone 2 MAC ADDRESS (fa0/7) : 204c.9e6c.8743
+
+NETOPS IP: 192.168.101.228/24
+
+
+ip route add 0.0.0.0/0 via 10.11.11.113 dev ens224
+
+
+cd SSHAUTOMATE/_Ansible/Ex\ 02\ -\ Day1/__day1_project/
+
+RESTCONF: Data written in JSON/XML - 443 HTTPS
+NETCONF: Data written in XML - SSH 830
+
+
+
+
+pornhub.com - 66.254.114.41
+youporn.com - 66.254.114.79
+faketaxi.com - 66.254.114.234
+bangbus.com - 172.67.133.243
+bangbros.com - 66.254.114.234
+pinayflix.com - 172.67.146.93
+
+
+
+!@UTM-PH
+config t
+ no ip access-list standard FWP1
+ ip access-list standard FWP1
+  deny 66.254.114.0 0.0.0.255
+  deny 172.67.133.0 0.0.0.255
+  deny 172.67.146.0 0.0.0.255
+  permit any
+
+ int gi 1
+  no ip access-group FWP1 in
+  end
+show ip access-list int g1
+
+
+www.dlsu.edu.ph - 172.66.161.211
+
+
+config t
+ no ip access-list standard FWP2
+ ip access-list standard FWP2
+  deny 172.66.161.0 0.0.0.255
+permit any
+
+ int gi 1
+ no ip access-group FWP2 in
+  end
+show ip access-list int g1
+
+
+
+
+www.thepiratebay.org - 162.159.137.6
+www.limetorrents.com - 104.21.74.130
+www.freeanimeonline.com - 76.223.54.146
+www.torlock2.com - 172.67.173.197
+www.hentaisites.com - 104.21.30.199
+www.iptorrents.com -  5.253.85.54
+
+config t
+ no ip access-list standard FW89
+ ip access-list standard FW89
+  deny 162.159.137.0  0.0.0.255
+  deny 104.21.74.0  0.0.0.255
+  deny 76.223.54.0  0.0.0.255
+  deny 172.67.173.0  0.0.0.255
+  deny 104.21.30.0  0.0.0.255
+  deny 5.253.85.0  0.0.0.255
+  permit any
+
+ int gi 1
+ no ip access-group FW89 in
+  end
+show ip access-list int g1
+
+
+!@cmd
+net use \\10.3.3.121\ipc$
+net use x: /delete
+net use x: \\10.3.3.121\c$
+
+dir /ah
+cd Users
+cd Administrator/Desktop
+
+conf t
+ no ip access-list extended FWP5
+ ip access-list extended FWP5
+ permit tcp Any host 208.8.8.100 eq 80 log
+ permit tcp Any host 208.8.8.100 eq 443 log
+ permit icmp Any host 208.8.8.100 log
+ permit tcp Any host 208.8.8.100 eq 22 log
+ permit tcp Any host 208.8.8.100 eq 53 log
+ Int gi 1
+  ip access-group FWP5 in
+  end
+
+
+
+telnet, sccp, imap, pop, ftp, ntp
+
+conf t
+ no ip access-list extended FWP7
+ ip access-list extended FWP7
+  permit tcp Any host 208.8.8.100 eq 23 log
+  permit tcp Any host 208.8.8.100 eq 2000 log
+  permit tcp Any host 208.8.8.100 eq 143 log
+  permit tcp Any host 208.8.8.100 eq 110 log
+  permit tcp Any host 208.8.8.100 eq 21 log
+  permit udp Any host 208.8.8.100 eq 123 log
+nmap -sU --min-rate 2000 208.8.8.100
+ Int gi 1
+   no ip access-group FWP7 in
+  end
+
+
+
+!@BLDG-1
+sudo su
+hostname BLDG-PH
+ifconfig eth0 10.11.11.101 netmask 255.255.255.224 up
+route add default gw 10.11.11.113
+ping 10.11.11.113
+
+!@BLDG-2
+sudo su
+hostname BLDG-PH
+ifconfig eth0 10.11.11.102 netmask 255.255.255.224 up
+route add default gw 10.11.11.113
+ping 10.11.11.113
+
+!@BLDG-3
+sudo su
+hostname BLDG-PH
+ifconfig eth0 10.11.11.103 netmask 255.255.255.224 up
+route add default gw 10.11.11.113
+ping 10.11.11.113
+
+
+HOW TO CONFIGURE NAT: 
+1. Define INSIDE & OUTSIDE
+
+!@UTM-PH
+conf t
+int g1
+ip nat outside
+int g3 
+ip nat inside
+end
+
+2. Match TRAFFIC
+
+!@UTM-PH
+conf t
+ip access-list extended NAT
+permit ip 10.11.11.96 0.0.0.31 any
+end
+
+conf t 
+access-list 1 permit 10.11.11.96 0.0.0.31
+end
+
+3. CONFIGURE NAT
+
+!@UTM-PH
+conf t
+ip nat inside source list NAT int g1 overload
+end
+show ip nat translations
+
+!@UTM-PH
+conf t
+ip nat inside source static tcp 10.11.11.101 80 208.8.8.69 8080
+ip nat inside source static tcp 10.11.11.102 443 208.8.8.69 8443
+ip nat inside source static tcp 10.11.11.102 80 208.8.8.69 80
+ip nat inside source static tcp 10.11.11.102 443 208.8.8.69 443
+end
+
+
+!@ACTIVITY-ITO
+10.11.11.101    BLDG-1   80 > 208.8.8.80  2345
+10.11.11.101    BLDG-1   22 > 208.8.8.80  2222
+10.11.11.102    BLDG-1   443 > 208.8.8.80  6969
+10.11.11.102    BLDG-1   22 > 208.8.8.80  2222
+10.11.11.103    BLDG-1   22 > 208.8.8.80  2222
+
+
+conf t
+ ip nat inside source static tcp 10.11.11.101 80 208.8.8.80 2345
+ ip nat inside source static tcp 10.11.11.101 22 208.8.8.80 2222
+ ip nat inside source static tcp 10.11.11.102 443 208.8.8.80 6969
+ ip nat inside source static tcp 10.11.11.102 22 208.8.8.80 2223
+ ip nat inside source static tcp 10.11.11.103 22 208.8.8.80 2224
+end
+
+adduser admin
+pass
+pass
+
+
+
+
+!@UTM-PH
+conf t
+ip domain name ccna.com
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 14
+transport input all
+login local
+end
+
+
