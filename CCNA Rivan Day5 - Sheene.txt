@@ -1,0 +1,108 @@
+CCNA TRAINING DAY 5
+80-160-200
+
+
+Router OSPF 1
+network 10.100.200.200 0.0.0.7 area 0
+
+
+1. a:c::0:0:
+2.::0:0:
+
+
+config t
+   hostname COREtaas42
+   enable secret pass
+   service password-encryption
+   no logging console
+   no ip domain-lookup
+   line console 0
+     password pass
+     login
+     exec-timeout 0 0
+    line vty 0 14
+      password pass
+      login
+      exec-timeout 0 0
+   Int Vlan 1
+     no shutdown
+	 ip add 10.42.1.2 255.255.255.0
+	 description MGMTDATA
+   Int Vlan 10
+     no shutdown
+	 ip add 10.42.10.2 255.255.255.0
+	 description WIRELESS
+   Int Vlan 50
+     no shutdown
+	 ip add 10.42.50.2 255.255.255.0
+	 description IPCCTV
+   Int Vlan 100
+     no shutdown
+	 ip add 10.42.100.2 255.255.255.0
+	 description VOICEVLAN
+
+
+
+
+
+C1 primary
+conf t
+spanning-tree vlan 1-100 root primary
+end
+sh spanning-tree vlan 1
+
+C2 secondary
+conf t
+spanning-tree vlan 1-100 secondary
+end
+sh spanning-tree vlan 1
+
+
+
+CUCM
+enable
+conf t
+hostname CUCMglobe
+no logging console 
+no ip domain-lookup
+line cons 0
+  no password
+  exec-timeout 0 0
+int fa 0/0
+  no shut 
+  ip add 10.42.100.8  255.255.255.0
+end
+
+
+
+config t
+hostname coretaasPLDT
+Track 1 Int gi 0/1 line-protocol
+Int vlan 1
+standby 1 ip 10.42.1.6
+standby 1 preempt
+standby 1 Priority 150
+standby 1 Track 1 decrement 60
+
+
+
+config t
+hostname corebabaGLOBE
+Int vlan 1
+standby 1 ip 10.42.1.6
+standby 1 preempt
+standby 1 Priority 100
+end
+
+
+
+HOW TO PASS THE EXAM CCNA IN 2026:
+STEP1: 300USD
+STEP2: Killer Labs: 6-8 labs
+
+
+interface Ethernet0/0
+ no switchport
+ ip address 10.20.31.254 255.255.240.0
+ ipv6 address 2008:DB8:1000::/60 eui-64
+end
